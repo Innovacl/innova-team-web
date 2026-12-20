@@ -345,3 +345,37 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMockup(
     });
   });
 })();
+/* ========================================
+   Casos reales: pestañas de capturas
+   ======================================== */
+document.querySelectorAll('[data-shot]').forEach(function (shot) {
+  var tabs = shot.querySelectorAll('[data-shot-tab]');
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      tabs.forEach(function (t) {
+        t.setAttribute('aria-selected', 'false');
+        var p = shot.querySelector('#' + t.getAttribute('data-shot-tab'));
+        if (p) p.classList.remove('is-active');
+      });
+      tab.setAttribute('aria-selected', 'true');
+      var panel = shot.querySelector('#' + tab.getAttribute('data-shot-tab'));
+      if (panel) panel.classList.add('is-active');
+    });
+  });
+});
+
+/* Terminal animada: arranca cuando entra en pantalla */
+(function () {
+  var terms = document.querySelectorAll('[data-play-on-view]');
+  if (!terms.length) return;
+  if (!('IntersectionObserver' in window)) {
+    terms.forEach(function (t) { t.classList.add('is-playing'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('is-playing'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.4 });
+  terms.forEach(function (t) { io.observe(t); });
+})();

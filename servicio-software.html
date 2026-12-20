@@ -2,9 +2,9 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>Sistema de Software — Innova Team</title>
+  <title>Sistemas administrables a medida — Innova Team</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Sistemas de software a medida para centralizar y automatizar tu negocio. Dashboards, CRM, inventario y más.">
+  <meta name="description" content="Controla todo tu negocio desde un solo lugar con un sistema administrable hecho a tu medida: reportes, inventarios y control en tiempo real. Instalable en tus computadores o en la nube.">
   
    <!-- Open Graph  -->
   <!-- Meta tags básicos -->
@@ -14,8 +14,8 @@
 <!-- Open Graph — para WhatsApp, Facebook, LinkedIn -->
 <meta property="og:type"        content="website">
 <meta property="og:url"         content="https://innova1team.com/servicio-software.html">
-<meta property="og:title"       content="Innova Team — Servicio Software">
-<meta property="og:description" content="Desarrollamos sitios web, tiendas virtuales, apps móviles y sistemas de software para empresas y emprendedores en Chile y Venezuela.">
+<meta property="og:title"       content="Innova Team — Sistemas administrables a medida">
+<meta property="og:description" content="Reportes, inventarios y control en tiempo real, diseñados para tu forma de trabajar. Ya funcionan en una clínica y un instituto reales.">
 <meta property="og:image"       content="https://innova1team.com/assets/og-image.jpg">
 <meta property="og:image:width"  content="1200">
 <meta property="og:image:height" content="630">
@@ -24,12 +24,13 @@
 
 <!-- Twitter/X Card -->
 <meta name="twitter:card"        content="summary_large_image">
-<meta name="twitter:title"       content="Innova Team — Páginas web, Tiendas y Software a medida">
-<meta name="twitter:description" content="Desarrollamos sitios web, tiendas virtuales, apps móviles y sistemas de software para empresas y emprendedores en Chile y Venezuela.">
+<meta name="twitter:title"       content="Innova Team — Sistemas administrables a medida">
+<meta name="twitter:description" content="Reportes, inventarios y control en tiempo real, diseñados para tu forma de trabajar.">
 <meta name="twitter:image"       content="https://innova1team.com/assets/og-image.jpg">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/navbar.css">
   <link rel="stylesheet" href="css/service-page.css">
+  <link rel="stylesheet" href="css/casos.css">
   <link rel="stylesheet" href="css/chatbot.css">
   <link rel="stylesheet" href="css/footer.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -37,329 +38,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
   <script src="script.js" defer></script>
-<style>
-/* ── Casos de uso ── */
-.software-cases {
-  padding: 5rem 1.5rem;
-  background: rgba(255,255,255,0.01);
-  border-top: 1px solid rgba(255,255,255,0.05);
-}
- 
-.software-cases__header {
-  text-align: center;
-  max-width: 600px;
-  margin: 0 auto 3.5rem;
-}
- 
-.software-cases__label {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: #00E6A8;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  margin-bottom: 0.875rem;
-}
- 
-.software-cases__title {
-  font-family: var(--font-primary);
-  font-size: clamp(1.75rem, 4vw, 2.5rem);
-  font-weight: 800;
-  color: #fff;
-  letter-spacing: -0.03em;
-  margin-bottom: 0.75rem;
-  line-height: 1.15;
-}
- 
-.software-cases__title span {
-  background: linear-gradient(135deg, #667eea 0%, #00E6A8 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
- 
-.software-cases__subtitle {
-  font-size: 0.95rem;
-  color: rgba(240,240,240,0.45);
-  line-height: 1.65;
-  margin: 0;
-}
- 
-/* Tabs de industria */
-.cases-tabs {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 2.5rem;
-  max-width: 800px;
-  margin-left: auto;
-  margin-right: auto;
-}
- 
-.cases-tab {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 0.5rem 1rem;
-  border-radius: 9999px;
-  border: 1px solid rgba(255,255,255,0.1);
-  background: rgba(255,255,255,0.04);
-  color: rgba(255,255,255,0.55);
-  font-family: var(--font-primary);
-  font-size: 0.82rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
- 
-.cases-tab:hover {
-  border-color: rgba(102,126,234,0.4);
-  color: #fff;
-  background: rgba(102,126,234,0.08);
-}
- 
-.cases-tab.is-active {
-  background: linear-gradient(135deg, #667eea, #764ba2);
-  border-color: transparent;
-  color: #fff;
-  box-shadow: 0 4px 16px rgba(102,126,234,0.3);
-}
- 
-/* Panel de caso */
-.cases-panel {
-  display: none;
-  max-width: 960px;
-  margin: 0 auto;
-  animation: caseIn 0.35s ease both;
-}
- 
-.cases-panel.is-active { display: grid; }
- 
-@keyframes caseIn {
-  from { opacity: 0; transform: translateY(12px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
- 
-.cases-panel {
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-  align-items: start;
-}
- 
-/* Card izquierda — descripción */
-.case-main {
-  background: rgba(255,255,255,0.03);
-  border: 1px solid rgba(255,255,255,0.07);
-  border-radius: 20px;
-  padding: 2rem;
-  position: relative;
-  overflow: hidden;
-}
- 
-.case-main::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 2px;
-  background: linear-gradient(90deg, #667eea, #a78bfa, #00E6A8);
-}
- 
-.case-main__industry {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.65rem;
-  font-weight: 700;
-  padding: 3px 10px;
-  border-radius: 9999px;
-  background: rgba(102,126,234,0.12);
-  border: 1px solid rgba(102,126,234,0.25);
-  color: #a5b4fc;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  margin-bottom: 1.25rem;
-}
- 
-.case-main__title {
-  font-family: var(--font-primary);
-  font-size: 1.25rem;
-  font-weight: 800;
-  color: #fff;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
-  margin-bottom: 0.875rem;
-}
- 
-.case-main__desc {
-  font-size: 0.875rem;
-  color: rgba(240,240,240,0.5);
-  line-height: 1.75;
-  margin-bottom: 1.5rem;
-}
- 
-.case-main__modules {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
- 
-.case-main__modules li {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 0.82rem;
-  color: rgba(240,240,240,0.65);
-}
- 
-.case-main__modules li::before {
-  content: '';
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #00E6A8;
-  flex-shrink: 0;
-  box-shadow: 0 0 6px rgba(0,230,168,0.5);
-}
- 
-/* Columna derecha — métricas + cta */
-.case-side {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
- 
-/* Métricas */
-.case-metrics {
-  background: rgba(255,255,255,0.03);
-  border: 1px solid rgba(255,255,255,0.07);
-  border-radius: 16px;
-  padding: 1.5rem;
-}
- 
-.case-metrics__title {
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  color: rgba(255,255,255,0.3);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  margin-bottom: 1rem;
-}
- 
-.case-metrics__grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
- 
-.metric-item {
-  text-align: center;
-  padding: 0.875rem 0.5rem;
-  background: rgba(102,126,234,0.05);
-  border: 1px solid rgba(102,126,234,0.1);
-  border-radius: 12px;
-}
- 
-.metric-item__value {
-  font-family: var(--font-primary);
-  font-size: 1.5rem;
-  font-weight: 800;
-  background: linear-gradient(135deg, #667eea, #00E6A8);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  line-height: 1;
-  margin-bottom: 4px;
-}
- 
-.metric-item__label {
-  font-size: 0.68rem;
-  color: rgba(240,240,240,0.4);
-  line-height: 1.3;
-}
- 
-/* Stack tecnológico */
-.case-stack {
-  background: rgba(255,255,255,0.03);
-  border: 1px solid rgba(255,255,255,0.07);
-  border-radius: 16px;
-  padding: 1.25rem 1.5rem;
-}
- 
-.case-stack__title {
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  color: rgba(255,255,255,0.3);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  margin-bottom: 0.875rem;
-}
- 
-.case-stack__tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
- 
-.stack-tag {
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  padding: 3px 9px;
-  background: rgba(255,255,255,0.05);
-  border: 1px solid rgba(255,255,255,0.1);
-  border-radius: 4px;
-  color: rgba(240,240,240,0.55);
-}
- 
-/* CTA caso */
-.case-cta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 1.25rem 1.5rem;
-  background: rgba(102,126,234,0.07);
-  border: 1px solid rgba(102,126,234,0.2);
-  border-radius: 16px;
-}
- 
-.case-cta p {
-  font-size: 0.82rem;
-  color: rgba(240,240,240,0.6);
-  line-height: 1.5;
-  margin: 0;
-}
- 
-.case-cta a {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 0.6rem 1.1rem;
-  background: linear-gradient(135deg, #667eea, #764ba2);
-  color: #fff;
-  border-radius: 9999px;
-  font-size: 0.78rem;
-  font-weight: 700;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: all 0.2s ease;
-  flex-shrink: 0;
-}
- 
-.case-cta a:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 4px 16px rgba(102,126,234,0.4);
-}
- 
-/* Responsive */
-@media (max-width: 768px) {
-  .cases-panel { grid-template-columns: 1fr; }
-  .software-cases { padding: 3.5rem 1rem; }
-  .case-metrics__grid { grid-template-columns: repeat(2, 1fr); }
-}
-</style>
+
 
 
 
@@ -383,14 +62,14 @@
               <svg class="navbar__submenu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </button>
             <ul class="navbar__submenu">
+              <li><a href="servicio-software.html" class="navbar__submenu-link">Sistemas administrables</a></li>
               <li><a href="servicio-web.html" class="navbar__submenu-link">Desarrollo web</a></li>
               <li><a href="servicio-tienda.html" class="navbar__submenu-link">Tiendas virtuales</a></li>
-              <li><a href="servicio-software.html" class="navbar__submenu-link">Sistemas de software</a></li>
               <li><a href="servicio-app.html" class="navbar__submenu-link">Apps móviles</a></li>
             </ul>
           </li>
         </ul>
-        <a href="https://wa.me/569777770556" class="btn-whatsapp" aria-label="Contactar por WhatsApp">
+        <a href="https://wa.me/56977770556" class="btn-whatsapp" aria-label="Contactar por WhatsApp">
           <svg class="icon-whatsapp" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
           <span class="whatsapp-text">WhatsApp</span>
         </a>
@@ -414,11 +93,58 @@
             <path d="M12 22.5V1.5"/>
           </svg>
         </div>
-        <h1 class="service-hero__title">Software a medida que<br><span>automatiza tu negocio</span></h1>
-        <p class="service-hero__desc">Desarrollamos sistemas personalizados que reducen costos operativos, eliminan procesos manuales y centralizan toda la gestión de tu empresa en un solo lugar.</p>
-        <a href="https://wa.me/56977770556?text=Hola%2C%20quiero%20cotizar%20un%20sistema%20de%20software%20a%20medida" class="service-hero__cta" target="_blank" rel="noopener">
-          Agendar reunión →
-        </a>
+        <h1 class="service-hero__title">Controla todo tu negocio con <span>un sistema hecho a tu medida</span></h1>
+        <p class="service-hero__desc">Reportes, inventarios y control en tiempo real, diseñados para tu forma de trabajar. Lo instalamos en tus computadores, en tu red local o en la nube, y ya funciona en una clínica y un instituto reales.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;">
+          <a href="https://wa.me/56977770556?text=Hola%2C%20quiero%20cotizar%20un%20sistema%20administrable%20para%20mi%20negocio" class="service-hero__cta" target="_blank" rel="noopener">Cotizar por WhatsApp →</a>
+          <a href="#casos" class="btn-back">Ver casos reales</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="service-features service-features--duo" aria-label="El problema">
+      <div class="service-features__header">
+        <p class="service-section__label">&lt; te suena familiar /&gt;</p>
+        <h2 class="service-section__title">Cuando el negocio crece,<br><span>los cuadernos y las planillas se quedan cortos</span></h2>
+        <p class="service-section__subtitle">Si algo de esto pasa en tu día a día, un sistema a medida te devuelve el control.</p>
+      </div>
+      <div class="service-features__grid">
+
+        <div class="feature-card">
+          <div class="feature-card__icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></div>
+          <div>
+            <p class="feature-card__title">Información en papeles y planillas</p>
+            <p class="feature-card__desc">Los datos están repartidos en cuadernos y archivos de Excel, y cada quien tiene su propia versión.</p>
+          </div>
+        </div>
+
+
+        <div class="feature-card">
+          <div class="feature-card__icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
+          <div>
+            <p class="feature-card__title">Varios programas sueltos</p>
+            <p class="feature-card__desc">Cada área usa una herramienta distinta y nada se conecta entre sí.</p>
+          </div>
+        </div>
+
+
+        <div class="feature-card">
+          <div class="feature-card__icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <div>
+            <p class="feature-card__title">Reportes que tardan en salir</p>
+            <p class="feature-card__desc">Para saber cuánto vendiste o cobraste hay que juntar datos a mano y esperar al final del día o del mes.</p>
+          </div>
+        </div>
+
+
+        <div class="feature-card">
+          <div class="feature-card__icon"><svg viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg></div>
+          <div>
+            <p class="feature-card__title">Errores y registros perdidos</p>
+            <p class="feature-card__desc">Citas que no quedaron guardadas, cobros que no cuadran, inventario que no coincide con lo que hay.</p>
+          </div>
+        </div>
+
       </div>
     </section>
 
@@ -446,7 +172,7 @@
           </div>
           <div>
             <p class="feature-card__title">Dashboards y reportes</p>
-            <p class="feature-card__desc">Paneles visuales en tiempo real para tomar decisiones basadas en datos concretos de tu operación.</p>
+            <p class="feature-card__desc">Paneles y reportes en tiempo real por área, con exportación a Excel e impresión, para decidir con datos concretos.</p>
           </div>
         </div>
 
@@ -466,7 +192,7 @@
           </div>
           <div>
             <p class="feature-card__title">APIs e integraciones externas</p>
-            <p class="feature-card__desc">Conectamos tu sistema con WhatsApp, pasarelas de pago, correo, facturación electrónica y más.</p>
+            <p class="feature-card__desc">Conectamos tu sistema con WhatsApp, medios de pago, correo y otras herramientas que ya usas.</p>
           </div>
         </div>
 
@@ -476,7 +202,7 @@
           </div>
           <div>
             <p class="feature-card__title">Seguridad y backups</p>
-            <p class="feature-card__desc">Autenticación segura, cifrado de datos y copias de seguridad automáticas para proteger tu información.</p>
+            <p class="feature-card__desc">Acceso con usuario y clave, permisos por rol y copias de seguridad para proteger tu información.</p>
           </div>
         </div>
 
@@ -493,311 +219,106 @@
       </div>
     </section>
 
-   <section class="software-cases" aria-label="Casos de uso por industria">
- 
-  <div class="software-cases__header">
-    <p class="software-cases__label">&lt; casos de uso /&gt;</p>
-    <h2 class="software-cases__title">Un sistema para <span>cada industria</span></h2>
-    <p class="software-cases__subtitle">No vendemos software genérico. Desarrollamos soluciones específicas según el rubro y los procesos reales de tu negocio.</p>
-  </div>
- 
-  <!-- Tabs -->
-  <div class="cases-tabs" role="tablist" aria-label="Industrias">
-    <button class="cases-tab is-active" data-tab="clinica" role="tab" aria-selected="true">🏥 Clínica / Salud</button>
-    <button class="cases-tab" data-tab="restaurante" role="tab" aria-selected="false">🍽 Restaurante</button>
-    <button class="cases-tab" data-tab="bienestar" role="tab" aria-selected="false">🌿 Bienestar </button>
-    <button class="cases-tab" data-tab="inmobiliaria" role="tab" aria-selected="false">🏠 Inmobiliaria</button>
-    <button class="cases-tab" data-tab="educacion" role="tab" aria-selected="false">🎓 Educación</button>
-  </div>
- 
-  <!-- Panel: Clínica -->
-  <div class="cases-panel is-active" id="panel-clinica" role="tabpanel">
-    <div class="case-main">
-      <span class="case-main__industry">🏥 Salud & Clínicas</span>
-      <h3 class="case-main__title">Sistema de gestión para clínicas con historial clínico y agendamiento online</h3>
-      <p class="case-main__desc">Centraliza la agenda de tus médicos, el historial completo de pacientes, recetas digitales y facturación en un solo sistema accesible desde cualquier dispositivo. Elimina el papel y los errores humanos.</p>
-      <ul class="case-main__modules">
-        <li>Ficha clínica digital por paciente</li>
-        <li>Agendamiento online con confirmación automática por WhatsApp</li>
-        <li>Gestión de médicos, especialidades y horarios</li>
-        <li>Emisión de recetas y órdenes médicas digitales</li>
-        <li>Facturación y registro de pagos por atención</li>
-        <li>Panel de reportes y estadísticas de atenciones</li>
-      </ul>
-    </div>
-    <div class="case-side">
-      <div class="case-metrics">
-        <p class="case-metrics__title">Impacto estimado</p>
-        <div class="case-metrics__grid">
-          <div class="metric-item">
-            <div class="metric-item__value">-70%</div>
-            <div class="metric-item__label">Tiempo en papeleo</div>
+<section class="casos" id="casos" aria-label="Casos reales">
+    <div class="container">
+      <h2 class="section-title">Casos reales</h2>
+      <p class="casos__intro" >Dos sistemas que diseñamos y mantenemos, funcionando hoy en organizaciones reales.</p>
+
+      <article class="caso" >
+        <div>
+          <span class="caso__label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>En la nube</span>
+          <h3 class="caso__title">TuInstitutoNacional</h3>
+          <p class="caso__sub">Portal académico para un instituto de formación.</p>
+          <div class="caso__block">
+            <h4>El problema</h4>
+            <p>El instituto manejaba cursos, alumnos, certificados y afiliaciones con procesos separados y mucho trabajo manual.</p>
           </div>
-          <div class="metric-item">
-            <div class="metric-item__value">+40%</div>
-            <div class="metric-item__label">Capacidad de atención</div>
+          <div class="caso__block">
+            <h4>Lo que construimos</h4>
+            <ul>
+              <li>Cursos con niveles, evaluaciones y certificados con flujo de aprobación.</li>
+              <li>Carnet estudiantil, biblioteca virtual y centro de ayuda.</li>
+              <li>Paneles por rol para el personal, profesores y alumnos.</li>
+              <li>Control de afiliaciones y cobranza a partir de archivos bancarios.</li>
+            </ul>
           </div>
-          <div class="metric-item">
-            <div class="metric-item__value">0</div>
-            <div class="metric-item__label">Citas perdidas por error</div>
-          </div>
-          <div class="metric-item">
-            <div class="metric-item__value">24/7</div>
-            <div class="metric-item__label">Agendamiento online</div>
+          <div class="caso__block">
+            <h4>Hoy</h4>
+            <p>Funciona en la nube, accesible desde cualquier lugar, y lo usan alumnos y personal a diario.</p>
           </div>
         </div>
-      </div>
-      <div class="case-stack">
-        <p class="case-stack__title">Tecnologías</p>
-        <div class="case-stack__tags">
-          <span class="stack-tag">Node.js</span>
-          <span class="stack-tag">PostgreSQL</span>
-          <span class="stack-tag">React</span>
-          <span class="stack-tag">WhatsApp API</span>
-          <span class="stack-tag">JWT Auth</span>
+        <div class="shot" data-shot>
+          <div class="shot__bar"><span class="shot__dot"></span><span class="shot__dot"></span><span class="shot__dot"></span><div class="shot__tabs" role="tablist"><button class="shot__tab" role="tab" aria-selected="true" data-shot-tab="tin-0">Cursos</button><button class="shot__tab" role="tab" aria-selected="false" data-shot-tab="tin-1">Certificados</button></div></div>
+          <div class="shot__panel is-active" id="tin-0" role="tabpanel"><img src="assets/casos/tin-cursos.webp" alt="Catálogo de cursos del portal TuInstitutoNacional" loading="lazy"></div><div class="shot__panel" id="tin-1" role="tabpanel"><img src="assets/casos/tin-certificado.webp" alt="Certificado de finalización generado por el portal" loading="lazy"></div>
+          <p class="shot__note">Datos de demostración. Portal del alumno.</p>
         </div>
-      </div>
-      <div class="case-cta">
-        <p>¿Tienes una clínica o centro médico?</p>
-        <a href="https://wa.me/56977770556?text=Hola%2C%20necesito%20un%20sistema%20para%20mi%20clinica" target="_blank" rel="noopener">Cotizar →</a>
-      </div>
-    </div>
-  </div>
- 
- <!-- ── Panel: Restaurante ── -->
-<div class="cases-panel" id="panel-restaurante" role="tabpanel">
-  <div class="case-main">
-    <span class="case-main__industry">🍽 Restaurantes & Locales</span>
-    <h3 class="case-main__title">Sistema integral para restaurantes que automatiza pedidos, caja y delivery en tiempo real</h3>
-    <p class="case-main__desc">
-      Olvídate del papel y los errores humanos. Nuestro sistema conecta la sala, la cocina y la caja en un flujo automático — desde que el cliente pide hasta que paga. Optimiza cada proceso clave, mejora la eficiencia operativa y eleva la experiencia de tu cliente en cada visita.
-    </p>
-    <ul class="case-main__modules">
-      <li>App para meseros — toma de pedidos desde celular en tiempo real</li>
-      <li>Panel de cocina con estado de pedidos actualizado al instante</li>
-      <li>Módulo de delivery con seguimiento y asignación de repartidores</li>
-      <li>Punto de venta (POS) con cierre de caja automático</li>
-      <li>Menú digital con QR actualizable sin costo adicional</li>
-      <li>Reportes de ventas, productos más vendidos y horarios pico</li>
-      <li>Control de inventario con alertas de stock bajo automáticas</li>
-    </ul>
-  </div>
-  <div class="case-side">
-    <div class="case-metrics">
-      <p class="case-metrics__title">Impacto estimado</p>
-      <div class="case-metrics__grid">
-        <div class="metric-item">
-          <div class="metric-item__value">-60%</div>
-          <div class="metric-item__label">Errores en pedidos</div>
+      </article>
+
+      <article class="caso" >
+        <div>
+          <span class="caso__label"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Instalación local</span>
+          <h3 class="caso__title">TuMedicoNacional</h3>
+          <p class="caso__sub">Sistema de gestión para una clínica, desde la cita hasta el cierre de caja.</p>
+          <div class="caso__block">
+            <h4>El problema</h4>
+            <p>El sistema anterior a veces no guardaba las citas, y la solvencia de los afiliados se verificaba a mano en archivos de Excel.</p>
+          </div>
+          <div class="caso__block">
+            <h4>Lo que construimos</h4>
+            <ul>
+              <li>Citas, Admisión con panel del día, Caja en dólares y bolívares, Enfermería, Laboratorio y Odontología.</li>
+              <li>Verificación de solvencia dentro del sistema.</li>
+              <li>Reportes por departamento, con exportación a Excel e impresión.</li>
+              <li>Módulo de Administración: egresos, cuentas por pagar y nómina.</li>
+            </ul>
+          </div>
+          <div class="caso__block">
+            <h4>Hoy</h4>
+            <p>Lo usan todos los departamentos de la clínica. Corre en su propia red, sin depender de internet para el trabajo diario. Se migraron más de 11 mil afiliados del sistema anterior.</p>
+          </div>
         </div>
-        <div class="metric-item">
-          <div class="metric-item__value">+35%</div>
-          <div class="metric-item__label">Velocidad de atención</div>
+        <div class="shot" data-shot>
+          <div class="shot__bar"><span class="shot__dot"></span><span class="shot__dot"></span><span class="shot__dot"></span><div class="shot__tabs" role="tablist"><button class="shot__tab" role="tab" aria-selected="true" data-shot-tab="tum-0">Panel general</button><button class="shot__tab" role="tab" aria-selected="false" data-shot-tab="tum-1">Admisión</button><button class="shot__tab" role="tab" aria-selected="false" data-shot-tab="tum-2">Caja</button><button class="shot__tab" role="tab" aria-selected="false" data-shot-tab="tum-3">Reportes</button></div></div>
+          <div class="shot__panel is-active" id="tum-0" role="tabpanel"><img src="assets/casos/tumed-panel.webp" alt="Panel general de TuMedicoNacional" loading="lazy"></div><div class="shot__panel" id="tum-1" role="tabpanel"><img src="assets/casos/tumed-admision.webp" alt="Panel del día en Admisión" loading="lazy"></div><div class="shot__panel" id="tum-2" role="tabpanel"><img src="assets/casos/tumed-caja.webp" alt="Módulo de Caja" loading="lazy"></div><div class="shot__panel" id="tum-3" role="tabpanel"><img src="assets/casos/tumed-reportes.webp" alt="Reportes por departamento" loading="lazy"></div>
+          <p class="shot__note">Datos de demostración. Nombres del personal difuminados.</p>
         </div>
-        <div class="metric-item">
-          <div class="metric-item__value">-30%</div>
-          <div class="metric-item__label">Merma de inventario</div>
-        </div>
-        <div class="metric-item">
-          <div class="metric-item__value">100%</div>
-          <div class="metric-item__label">Trazabilidad de pedidos</div>
-        </div>
+      </article>
+
+      <div class="casos__cta" >
+        <p>Deja lo manual y empieza a automatizar tu negocio. La tecnología es el futuro.</p>
+        <a href="https://wa.me/56977770556?text=Hola%2C%20quiero%20cotizar%20un%20sistema%20administrable%20para%20mi%20negocio" class="btn btn--primary" aria-label="Cotizar por WhatsApp">
+          <span class="btn__shine" aria-hidden="true"></span>
+          <span class="btn__text">Cotizar por WhatsApp</span>
+          <span class="btn__icon" aria-hidden="true">→</span>
+        </a>
       </div>
     </div>
-    <div class="case-stack">
-      <p class="case-stack__title">Tecnologías</p>
-      <div class="case-stack__tags">
-        <span class="stack-tag">React Native</span>
-        <span class="stack-tag">Node.js</span>
-        <span class="stack-tag">WebSockets</span>
-        <span class="stack-tag">MySQL</span>
-        <span class="stack-tag">QR API</span>
-        <span class="stack-tag">Maps API</span>
-      </div>
-    </div>
-    <div class="case-cta">
-      <p>¿Tienes un restaurante o local gastronómico?</p>
-      <a href="https://wa.me/56977770556?text=Hola%2C%20necesito%20un%20sistema%20para%20mi%20restaurante" target="_blank" rel="noopener">Cotizar →</a>
-    </div>
-  </div>
-</div>
- 
- <!-- ── Panel: Bienestar ── -->
-<div class="cases-panel" id="panel-bienestar" role="tabpanel">
-  <div class="case-main">
-    <span class="case-main__industry">🌿 Spa & Centros de Bienestar</span>
-    <h3 class="case-main__title">Sistema de gestión para spa y centros de estética que centraliza citas, ventas y equipo en un solo lugar</h3>
-    <p class="case-main__desc">
-      Gestiona todo tu centro de bienestar desde una sola plataforma. Tus clientes reservan en línea, tu equipo sabe qué tratamiento tiene cada uno, y tú controlas el inventario de productos y los ingresos del día — sin llamadas, sin papel, sin confusión.
-    </p>
-    <ul class="case-main__modules">
-      <li>Agenda online con reserva de citas por cliente y terapeuta</li>
-      <li>Confirmación automática por WhatsApp con recordatorio previo</li>
-      <li>Gestión del equipo — turnos, especialidades y comisiones por servicio</li>
-      <li>Inventario de productos con alertas de reposición automática</li>
-      <li>Punto de venta para servicios, paquetes y productos</li>
-      <li>Historial de cada cliente — tratamientos, productos usados y preferencias</li>
-      <li>Dashboard de ingresos diarios, semanales y por terapeuta</li>
-    </ul>
-  </div>
-  <div class="case-side">
-    <div class="case-metrics">
-      <p class="case-metrics__title">Impacto estimado</p>
-      <div class="case-metrics__grid">
-        <div class="metric-item">
-          <div class="metric-item__value">-80%</div>
-          <div class="metric-item__label">Citas perdidas</div>
-        </div>
-        <div class="metric-item">
-          <div class="metric-item__value">+40%</div>
-          <div class="metric-item__label">Retención de clientes</div>
-        </div>
-        <div class="metric-item">
-          <div class="metric-item__value">-50%</div>
-          <div class="metric-item__label">Tiempo en administración</div>
-        </div>
-        <div class="metric-item">
-          <div class="metric-item__value">24/7</div>
-          <div class="metric-item__label">Reservas online</div>
+  </section>
+
+    <section class="instalable instalable--solo" id="instalable" aria-label="Formas de entrega">
+      <div class="container instalable__grid">
+        <div>
+          <h2 class="instalable__title">Tu sistema, como un programa que instalas y usas</h2>
+          <p class="instalable__text">No todo tiene que vivir en una página web. Podemos entregarte tu sistema como una aplicación que se descarga e instala en tus computadores, o dejarlo en la nube si prefieres entrar desde cualquier lugar.</p>
+          <ul class="instalable__formats">
+          <li>
+            <span class="instalable__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
+            <div><strong>Aplicación de escritorio</strong><span>Se descarga, se instala y se abre con su propio ícono, como cualquier programa.</span></div>
+          </li>
+          <li>
+            <span class="instalable__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="1.5"/><rect x="3" y="14" width="18" height="7" rx="1.5"/><path d="M7 6.5h.01M7 17.5h.01"/></svg></span>
+            <div><strong>En tu propia red</strong><span>Corre en tu servidor y lo usa todo tu equipo, sin depender de internet para el trabajo diario.</span></div>
+          </li>
+          <li>
+            <span class="instalable__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></span>
+            <div><strong>En la nube</strong><span>Entras desde cualquier lugar y dispositivo, sin instalar nada.</span></div>
+          </li>
+        </ul>
         </div>
       </div>
-    </div>
-    <div class="case-stack">
-      <p class="case-stack__title">Tecnologías</p>
-      <div class="case-stack__tags">
-        <span class="stack-tag">React</span>
-        <span class="stack-tag">Node.js</span>
-        <span class="stack-tag">PostgreSQL</span>
-        <span class="stack-tag">WhatsApp API</span>
-        <span class="stack-tag">Stripe</span>
-        <span class="stack-tag">Calendar API</span>
-      </div>
-    </div>
-    <div class="case-cta">
-      <p>¿Tienes un spa o centro de estética?</p>
-      <a href="https://wa.me/56977770556?text=Hola%2C%20necesito%20un%20sistema%20para%20mi%20spa%20o%20centro%20de%20bienestar" target="_blank" rel="noopener">Cotizar →</a>
-    </div>
-  </div>
-</div>
- 
- <!-- ── Panel: Inmobiliaria ── -->
-<div class="cases-panel" id="panel-inmobiliaria" role="tabpanel">
-  <div class="case-main">
-    <span class="case-main__industry">🏠 Inmobiliaria & Propiedades</span>
-    <h3 class="case-main__title">Plataforma inmobiliaria que revoluciona la gestión de propiedades, contratos y arriendos</h3>
-    <p class="case-main__desc">
-      Un CRM inmobiliario completo diseñado para corredores de propiedades y administradores que quieren dejar atrás las planillas y el papeleo. Automatiza contratos, gestiona arriendos, da seguimiento a clientes y toma decisiones con datos reales — todo desde una sola plataforma.
-    </p>
-    <ul class="case-main__modules">
-      <li>CRM con seguimiento completo de clientes, leads y visitas agendadas</li>
-      <li>Cartera de propiedades con fotos, planos, estado y disponibilidad</li>
-      <li>Generación automática de contratos digitales con firma electrónica</li>
-      <li>Control de arriendos, fechas de vencimiento y pagos por cobrar</li>
-      <li>Alertas automáticas de renovación de contrato y morosidad</li>
-      <li>Portal privado para propietarios con estado de su propiedad en tiempo real</li>
-      <li>Reportes de rentabilidad por propiedad y proyecciones de ingresos</li>
-    </ul>
-  </div>
-  <div class="case-side">
-    <div class="case-metrics">
-      <p class="case-metrics__title">Impacto estimado</p>
-      <div class="case-metrics__grid">
-        <div class="metric-item">
-          <div class="metric-item__value">-70%</div>
-          <div class="metric-item__label">Tiempo en papeleo</div>
-        </div>
-        <div class="metric-item">
-          <div class="metric-item__value">+50%</div>
-          <div class="metric-item__label">Cierre de negocios</div>
-        </div>
-        <div class="metric-item">
-          <div class="metric-item__value">0</div>
-          <div class="metric-item__label">Pagos perdidos</div>
-        </div>
-        <div class="metric-item">
-          <div class="metric-item__value">100%</div>
-          <div class="metric-item__label">Contratos digitales</div>
-        </div>
-      </div>
-    </div>
-    <div class="case-stack">
-      <p class="case-stack__title">Tecnologías</p>
-      <div class="case-stack__tags">
-        <span class="stack-tag">Node.js</span>
-        <span class="stack-tag">MongoDB</span>
-        <span class="stack-tag">React</span>
-        <span class="stack-tag">Firma electrónica</span>
-        <span class="stack-tag">WhatsApp API</span>
-        <span class="stack-tag">PDF Generator</span>
-      </div>
-    </div>
-    <div class="case-cta">
-      <p>¿Tienes una corredora o administradora de propiedades?</p>
-      <a href="https://wa.me/56977770556?text=Hola%2C%20necesito%20una%20plataforma%20para%20mi%20inmobiliaria" target="_blank" rel="noopener">Cotizar →</a>
-    </div>
-  </div>
-</div>
- 
- 
-  <!-- ── Panel: Educación ── -->
-<div class="cases-panel" id="panel-educacion" role="tabpanel">
-  <div class="case-main">
-    <span class="case-main__industry">🎓 Academias, Institutos & Cursos Online</span>
-    <h3 class="case-main__title">Plataforma educativa a medida que gestiona, facilita y mejora la enseñanza desde cualquier lugar</h3>
-    <p class="case-main__desc">
-      Un sistema diseñado para que academias, institutos y creadores de cursos online puedan gestionar alumnos, contenidos y pagos sin complicaciones. Más tiempo para enseñar, menos tiempo en administración. Construimos la plataforma exacta que tu institución necesita — no una solución genérica.
-    </p>
-    <ul class="case-main__modules">
-      <li>Plataforma de cursos online con videos, materiales y evaluaciones</li>
-      <li>Registro y gestión completa de alumnos por curso o nivel</li>
-      <li>Control de asistencia digital y seguimiento de progreso por alumno</li>
-      <li>Sistema de pagos y mensualidades con estado de cuenta automático</li>
-      <li>Mensajería interna entre docentes, alumnos y administración</li>
-      <li>Certificados digitales automáticos al completar cursos</li>
-      <li>Dashboard para directivos con métricas de retención y rendimiento</li>
-    </ul>
-  </div>
-  <div class="case-side">
-    <div class="case-metrics">
-      <p class="case-metrics__title">Impacto estimado</p>
-      <div class="case-metrics__grid">
-        <div class="metric-item">
-          <div class="metric-item__value">-75%</div>
-          <div class="metric-item__label">Tiempo administrativo</div>
-        </div>
-        <div class="metric-item">
-          <div class="metric-item__value">+85%</div>
-          <div class="metric-item__label">Retención de alumnos</div>
-        </div>
-        <div class="metric-item">
-          <div class="metric-item__value">-60%</div>
-          <div class="metric-item__label">Morosidad en pagos</div>
-        </div>
-        <div class="metric-item">
-          <div class="metric-item__value">100%</div>
-          <div class="metric-item__label">Clases accesibles online</div>
-        </div>
-      </div>
-    </div>
-    <div class="case-stack">
-      <p class="case-stack__title">Tecnologías</p>
-      <div class="case-stack__tags">
-        <span class="stack-tag">Laravel</span>
-        <span class="stack-tag">Vue.js</span>
-        <span class="stack-tag">MySQL</span>
-        <span class="stack-tag">AWS S3</span>
-        <span class="stack-tag">WhatsApp API</span>
-        <span class="stack-tag">PDF Certificates</span>
-      </div>
-    </div>
-    <div class="case-cta">
-      <p>¿Tienes una academia, instituto o cursos online?</p>
-      <a href="https://wa.me/56977770556?text=Hola%2C%20necesito%20una%20plataforma%20educativa%20para%20mi%20institucion" target="_blank" rel="noopener">Cotizar →</a>
-    </div>
-  </div>
-</div>
- 
-</section>
+    </section>
+
+
 
     <section class="service-process">
       <div class="service-process__header">
@@ -823,7 +344,7 @@
           <div class="process-step__left"><div class="process-step__num">03</div><div class="process-step__line"></div></div>
           <div class="process-step__content">
             <p class="process-step__title">Desarrollo por módulos</p>
-            <p class="process-step__desc">Construimos el sistema en etapas para que puedas usar las funciones principales mientras seguimos desarrollando.</p>
+            <p class="process-step__desc">Construimos el sistema por módulos, con pago por etapas, para que puedas usar las funciones principales mientras seguimos desarrollando.</p>
           </div>
         </div>
         <div class="process-step">
@@ -842,7 +363,7 @@
         <p class="service-cta__text">Cuéntanos tu caso y te proponemos la solución más eficiente. Primera consulta sin costo.</p>
         <div class="service-cta__btns">
           <a href="index.html" class="btn-back">← Volver al inicio</a>
-          <a href="https://wa.me/56977770556?text=Hola%2C%20quiero%20agendar%20una%20reuni%C3%B3n%20para%20un%20sistema%20de%20software" class="service-hero__cta" target="_blank" rel="noopener">Agendar reunión →</a>
+          <a href="https://wa.me/56977770556?text=Hola%2C%20quiero%20cotizar%20un%20sistema%20administrable%20para%20mi%20negocio" class="service-hero__cta" target="_blank" rel="noopener">Cotizar por WhatsApp →</a>
         </div>
       </div>
     </section>
@@ -909,9 +430,9 @@
       <div class="footer-column">
         <h3 class="footer-column__title">Servicios</h3>
         <ul class="footer-column__list">
+          <li><a href="servicio-software.html">Sistemas Administrables</a></li>
           <li><a href="servicio-web.html">Desarrollo Web</a></li>
           <li><a href="servicio-tienda.html">Tiendas Virtuales</a></li>
-          <li><a href="servicio-software.html">Sistema de Software</a></li>
           <li><a href="servicio-app.html">Apps Móviles</a></li>
         </ul>
       </div>
@@ -964,34 +485,7 @@
   </footer>
 
 
-<script>
-(function() {
-  const tabs   = document.querySelectorAll('.cases-tab');
-  const panels = document.querySelectorAll('.cases-panel');
 
-  // Inicializar estado correcto
-  tabs.forEach(t => t.setAttribute('aria-selected', 'false'));
-  panels.forEach(p => p.classList.remove('is-active'));
-  if (tabs[0]) tabs[0].setAttribute('aria-selected', 'true');
-  if (panels[0]) panels[0].classList.add('is-active');
-
-  tabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      const target = tab.dataset.tab;
-
-      tabs.forEach(t => {
-        t.classList.remove('is-active');
-        t.setAttribute('aria-selected', 'false');
-      });
-      tab.classList.add('is-active');
-      tab.setAttribute('aria-selected', 'true');
-
-      panels.forEach(p => p.classList.remove('is-active'));
-      const panel = document.getElementById('panel-' + target);
-      if (panel) panel.classList.add('is-active');
-    });
-  });
-})();
-</script>
+  <script src="chatbot.js" defer></script>
 </body>
 </html>

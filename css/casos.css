@@ -1,0 +1,385 @@
+/* ========================================
+   FRANJA DE INDUSTRIAS (dentro del hero)
+   ======================================== */
+.hero__industries {
+  margin-top: 2.5rem;
+  text-align: center;
+}
+
+.hero__industries-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-bottom: 1rem;
+}
+
+.hero__industries-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  list-style: none;
+  padding: 0;
+  margin: 0 auto;
+  max-width: 760px;
+}
+
+.industry-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--color-text);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: var(--transition-fast);
+}
+
+.industry-chip svg {
+  width: 18px;
+  height: 18px;
+  stroke: var(--accent-3);
+  fill: none;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+.industry-chip:hover {
+  border-color: rgba(102, 126, 234, 0.5);
+  background: rgba(102, 126, 234, 0.08);
+}
+
+/* ========================================
+   SERVICIO DESTACADO
+   ======================================== */
+.card--featured {
+  position: relative;
+  border: 1px solid rgba(102, 126, 234, 0.45);
+  box-shadow: var(--glow-soft);
+}
+
+.card__tag {
+  position: absolute;
+  top: -0.75rem;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.25rem 0.85rem;
+  border-radius: var(--radius-full);
+  background: var(--gradient-primary);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* ========================================
+   CASOS REALES
+   ======================================== */
+.casos {
+  padding: 5rem 1.5rem 4rem;
+  background: linear-gradient(180deg, #0a0a0a 0%, var(--color-bg) 100%);
+}
+
+@media (min-width: 768px) {
+  .casos { padding: 6rem 2rem 5rem; }
+}
+
+.casos .section-title {
+  font-family: var(--font-primary);
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 1rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f5576c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.casos__intro {
+  text-align: center;
+  color: var(--color-text-muted);
+  max-width: 640px;
+  margin: 0 auto 3.5rem;
+  line-height: 1.6;
+}
+
+.caso {
+  display: grid;
+  gap: 2rem;
+  align-items: start;
+  margin-bottom: 4rem;
+  padding: 1.5rem;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-border);
+  background: linear-gradient(145deg, rgba(26, 26, 26, 0.7) 0%, rgba(18, 18, 18, 0.95) 100%);
+}
+
+@media (min-width: 960px) {
+  .caso {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    padding: 2.25rem;
+    gap: 2.5rem;
+  }
+}
+
+.caso__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: var(--radius-full);
+  background: rgba(0, 230, 168, 0.1);
+  border: 1px solid rgba(0, 230, 168, 0.3);
+  color: var(--accent-3);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  margin-bottom: 1rem;
+}
+
+.caso__label svg {
+  width: 14px; height: 14px;
+  stroke: currentColor; fill: none; stroke-width: 1.8;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+
+.caso__title {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 0.4rem;
+  letter-spacing: -0.01em;
+}
+
+.caso__sub {
+  color: var(--color-text-muted);
+  margin-bottom: 1.5rem;
+  line-height: 1.5;
+}
+
+.caso__block { margin-bottom: 1.25rem; }
+
+.caso__block h4 {
+  font-size: 0.78rem;
+  font-family: var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  margin-bottom: 0.4rem;
+}
+
+.caso__block p,
+.caso__block li {
+  color: var(--color-text);
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+.caso__block ul { list-style: none; padding: 0; margin: 0; }
+.caso__block li {
+  position: relative;
+  padding-left: 1.25rem;
+  margin-bottom: 0.35rem;
+}
+.caso__block li::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0.62em;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--accent-3);
+}
+
+/* Marco de navegador con pestañas */
+.shot {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  background: #0d0d0d;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+.shot__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.6rem 0.85rem;
+  background: #161616;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.shot__dot { width: 9px; height: 9px; border-radius: 50%; background: #333; }
+
+.shot__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-left: 0.6rem;
+}
+
+.shot__tab {
+  font-family: var(--font-primary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.3rem 0.7rem;
+  border-radius: var(--radius-full);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.shot__tab:hover { color: #fff; }
+.shot__tab[aria-selected="true"] {
+  color: #fff;
+  background: rgba(102, 126, 234, 0.18);
+  border-color: rgba(102, 126, 234, 0.5);
+}
+
+.shot__panel { display: none; }
+.shot__panel.is-active { display: block; }
+.shot__panel img { display: block; width: 100%; height: auto; }
+
+.shot__note {
+  padding: 0.6rem 0.85rem;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  border-top: 1px solid var(--color-border);
+}
+
+.casos__cta {
+  text-align: center;
+  margin-top: 1rem;
+}
+
+.casos__cta p {
+  color: var(--color-text-muted);
+  margin-bottom: 1.25rem;
+}
+
+/* ========================================
+   HERO: titular más largo
+   ======================================== */
+@media (min-width: 769px) {
+  .hero__content { max-width: 960px; }
+  .hero__title { font-size: clamp(2.25rem, 4.4vw, 3.3rem); }
+  .hero__description { margin-bottom: 1.75rem; }
+}
+
+@media (min-width: 769px) {
+  .hero { align-items: flex-start; padding-top: 8.25rem; }
+}
+
+/* ========================================
+   SISTEMA INSTALABLE + TERMINAL
+   ======================================== */
+.instalable {
+  padding: 4rem 1.5rem;
+  background: linear-gradient(180deg, var(--color-bg) 0%, #0a0a0a 100%);
+}
+
+.instalable__grid {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .instalable { padding: 5rem 2rem; }
+  .instalable__grid { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 3.5rem; }
+}
+
+.instalable__title {
+  font-size: clamp(1.6rem, 3.4vw, 2.4rem);
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin-bottom: 1rem;
+}
+
+.instalable__text {
+  color: var(--color-text-muted);
+  line-height: 1.65;
+  margin-bottom: 1.75rem;
+  max-width: 560px;
+}
+
+.instalable__formats { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
+
+.instalable__formats li {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  padding: 1rem 1.1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.instalable__formats strong { display: block; color: #fff; margin-bottom: 0.15rem; }
+.instalable__formats span:not(.instalable__icon) { color: var(--color-text-muted); font-size: 0.9rem; line-height: 1.5; }
+
+.instalable__icon {
+  flex-shrink: 0;
+  width: 40px; height: 40px;
+  display: grid; place-items: center;
+  border-radius: 10px;
+  background: var(--gradient-primary);
+}
+
+.instalable__icon svg {
+  width: 22px; height: 22px;
+  stroke: #fff; fill: none; stroke-width: 1.7;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+
+/* La terminal de esta sección arranca al entrar en pantalla */
+.instalable .hero__terminal {
+  margin: 0 auto;
+  max-width: 520px;
+  animation: none;
+}
+
+.instalable .hero__terminal .t-line,
+.instalable .hero__terminal .t-output,
+.instalable .hero__terminal .t-success {
+  animation-play-state: paused;
+}
+
+.instalable .hero__terminal.is-playing .t-line,
+.instalable .hero__terminal.is-playing .t-output,
+.instalable .hero__terminal.is-playing .t-success {
+  animation-play-state: running;
+}
+
+/* Variante de una sola columna (página de Sistemas) */
+.instalable--solo .instalable__grid {
+  grid-template-columns: 1fr;
+  max-width: 820px;
+  margin: 0 auto;
+}
+.instalable--solo .instalable__text { max-width: none; }
+
+/* Cuadrícula de 2 columnas para 4 tarjetas (evita una tarjeta huérfana) */
+@media (min-width: 900px) {
+  .service-features--duo .service-features__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
